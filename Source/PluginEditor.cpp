@@ -28,11 +28,11 @@ AeroSphere32OutAzimuthFXEditor::AeroSphere32OutAzimuthFXEditor(AeroSphere32OutAz
     statusLabel.setColour(juce::Label::textColourId, juce::Colour(0xff7ee8fa));
     addAndMakeVisible(statusLabel);
 
-    azimuthAttach = std::make_unique<SliderAttachment>(audioProcessor.apvts, "azimuth_deg", azimuthSlider);
-    elevationAttach = std::make_unique<SliderAttachment>(audioProcessor.apvts, "elevation_deg", elevationSlider);
-    activeChAttach = std::make_unique<SliderAttachment>(audioProcessor.apvts, "active_channels", activeChSlider);
-    spanAttach = std::make_unique<SliderAttachment>(audioProcessor.apvts, "azimuth_span", spanSlider);
-    keepRotAttach = std::make_unique<ButtonAttachment>(audioProcessor.apvts, "rotation_passthrough", keepRotToggle);
+    azimuthAttach = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(audioProcessor.apvts, "azimuth_deg", azimuthSlider);
+    elevationAttach = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(audioProcessor.apvts, "elevation_deg", elevationSlider);
+    activeChAttach = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(audioProcessor.apvts, "active_channels", activeChSlider);
+    spanAttach = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(audioProcessor.apvts, "azimuth_span", spanSlider);
+    keepRotAttach = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(audioProcessor.apvts, "rotation_passthrough", keepRotToggle);
 
     setSize(620, 310);
     startTimerHz(15);
@@ -54,7 +54,7 @@ void AeroSphere32OutAzimuthFXEditor::paint(juce::Graphics& g)
     g.fillRect(0, 0, getWidth(), 42);
 
     g.setColour(juce::Colours::white);
-    g.setFont(juce::Font(15.5f, juce::Font::bold));
+    g.setFont(juce::FontOptions(15.5f, juce::Font::bold));
     g.drawText("AEROSPHERE 32-IN / 32-OUT AZIMUTH FX  |  FL AUTOMATION READY", 14, 0, getWidth() - 28, 42,
                juce::Justification::centredLeft);
 }
