@@ -1,44 +1,33 @@
-name: Build AeroSphere 32-In 32-Out VST3
+name: Build VST3 Plugin
 
 on:
   push:
-    branches: [ "**" ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  build-vst3:
+  build-windows:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v2
+      - name: Clone JUCE Framework
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 8.0.4
+          path: JUCE
 
-      - name: Find MSBuild and build VST3
-        shell: pwsh
-        run: |
-          $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe | Select-Object -First 1
-          if (-not $msbuild) {
-            throw "MSBuild not found"
-          }
+      - name: Configure CMake
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
 
-          $sln = Get-ChildItem -Path . -Filter "*.sln" -Recurse | Select-Object -First 1
-          $vcxproj = Get-ChildItem -Path . -Filter "*SharedCode.vcxproj" -Recurse | Select-Object -First 1
-
-          if ($sln) {
-            & $msbuild $sln.FullName /p:Configuration=Release /p:Platform=x64 /m
-          } elseif ($vcxproj) {
-            & $msbuild $vcxproj.FullName /p:Configuration=Release /p:Platform=x64 /m
-          } else {
-            throw "No .sln or *SharedCode.vcxproj found in repository"
-          }
+      - name: Build VST3 Plugin
+        run: cmake --build build --config Release --target AeroSphere32OutAzimuthFX_VST3
 
       - name: Upload VST3 Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AeroSphere-32In-32Out-VST3
-          path: |
-            **/*.vst3
-            !**/build/**
+          name: AeroSphere32OutAzimuthFX-VST3-Windows
+          path: build/AeroSphere32OutAzimuthFX_artefacts/Release/VST3/*.vst3
