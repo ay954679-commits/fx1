@@ -1,4 +1,5 @@
 #pragma once
+
 #include <JuceHeader.h>
 #include "PluginProcessor.h"
 #include <memory>
@@ -30,14 +31,11 @@ private:
     juce::Label spanLabel;
     juce::Label statusLabel;
 
-    using SliderAttachment = juce::AudioProcessorValueTreeState::SliderAttachment;
-    using ButtonAttachment = juce::AudioProcessorValueTreeState::ButtonAttachment;
-
-    std::unique_ptr<SliderAttachment> azimuthAttach;
-    std::unique_ptr<SliderAttachment> elevationAttach;
-    std::unique_ptr<SliderAttachment> activeChAttach;
-    std::unique_ptr<SliderAttachment> spanAttach;
-    std::unique_ptr<ButtonAttachment> keepRotAttach;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> azimuthAttach;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> elevationAttach;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> activeChAttach;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> spanAttach;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> keepRotAttach;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AeroSphere32OutAzimuthFXEditor)
 };
