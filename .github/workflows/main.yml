@@ -1,0 +1,43 @@
+name: Build VST3 Plugin
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Clone JUCE Framework
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 8.0.4
+          path: JUCE
+
+      - name: Link JUCE to C:\JUCE
+        run: |
+          if (!(Test-Path "C:\JUCE")) {
+            New-Item -ItemType Junction -Path "C:\JUCE" -Target "$PWD\JUCE"
+          }
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build VST3 Plugin
+        run: |
+          $sln = Get-ChildItem -Path "Builds" -Filter "*.sln" -Recurse | Select-Object -First 1
+          if (-not $sln) { Write-Error "No .sln file found in Builds folder"; exit 1 }
+          Write-Host "Building solution: $($sln.FullName)"
+          msbuild $sln.FullName /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /m
+
+      - name: Upload VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fx-VST3-Windows
+          path: Builds/**/x64/Release/VST3/*.vst3
