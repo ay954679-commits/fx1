@@ -55,6 +55,7 @@ private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     static float safeClamp(float x) noexcept { return juce::jlimit(-1.0f, 1.0f, x); }
 
+
     std::atomic<float>* azimuthParam = nullptr;
     std::atomic<float>* elevationParam = nullptr;
     std::atomic<float>* activeChParam = nullptr;
