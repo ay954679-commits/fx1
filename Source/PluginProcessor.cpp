@@ -3,7 +3,6 @@
 
 // 32 separate mono input buses (In 1 .. In 32) + 32 separate mono output buses (Out 1 .. Out 32)
 juce::AudioProcessor::BusesProperties AeroSphere32OutAzimuthFXProcessor::make32LineByLineInOutBuses()
-
 {
     juce::AudioProcessor::BusesProperties props;
     for (int i = 0; i < 32; ++i)
@@ -16,6 +15,7 @@ juce::AudioProcessor::BusesProperties AeroSphere32OutAzimuthFXProcessor::make32L
     }
     return props;
 }
+
 
 AeroSphere32OutAzimuthFXProcessor::AeroSphere32OutAzimuthFXProcessor()
     : AudioProcessor(make32LineByLineInOutBuses()),
